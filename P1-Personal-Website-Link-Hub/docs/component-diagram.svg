@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-label="UML component diagram with provided lollipop circles and required socket arcs">
+<style>text{font:16px Arial,sans-serif;fill:#183044}.title{font:bold 25px Arial}.box{fill:#eef4f8;stroke:#27556d;stroke-width:2}.line{stroke:#27556d;stroke-width:2;fill:none}.ball{fill:#fff;stroke:#27556d;stroke-width:2}.small{font:13px Arial;fill:#395364}</style>
+<rect width="1200" height="720" fill="white"/><text x="45" y="44" class="title">P1 component interfaces</text><text x="45" y="68" class="small">Circle = provided interface; open arc = required interface. Logical modules share one web image.</text>
+<g id="components">
+<rect class="box" x="70" y="130" width="260" height="95" rx="8"/><text x="95" y="170">«component» Public profile</text><text x="95" y="195" class="small">GET / • profile/CV/projects</text>
+<rect class="box" x="70" y="290" width="260" height="95" rx="8"/><text x="95" y="330">«component» Link hub</text><text x="95" y="355" class="small">Visible links • /go/:id</text>
+<rect class="box" x="70" y="450" width="260" height="95" rx="8"/><text x="95" y="490">«component» Admin/CMS</text><text x="95" y="515" class="small">Edit forms</text>
+<rect class="box" x="480" y="130" width="260" height="95" rx="8"/><text x="505" y="170">«component» Authentication</text><text x="505" y="195" class="small">Session • role check</text>
+<rect class="box" x="480" y="290" width="260" height="95" rx="8"/><text x="505" y="330">«component» Notification</text><text x="505" y="355" class="small">Contact → SMTP</text>
+<rect class="box" x="480" y="450" width="260" height="95" rx="8"/><text x="505" y="490">«component» Report</text><text x="505" y="515" class="small">Filtered HTML • XLSX</text>
+<rect class="box" x="900" y="180" width="220" height="95" rx="8"/><text x="930" y="220">«database» JSON store</text><text x="930" y="245" class="small">Schema version 1</text>
+<rect class="box" x="900" y="420" width="220" height="95" rx="8"/><text x="930" y="460">«service» Mailpit</text><text x="930" y="485" class="small">Local SMTP capture</text>
+</g>
+<g id="provided-interfaces" class="line"><path d="M330 178h22"/><circle class="ball" cx="363" cy="178" r="11"/><path d="M330 338h22"/><circle class="ball" cx="363" cy="338" r="11"/><path d="M330 498h22"/><circle class="ball" cx="363" cy="498" r="11"/><path d="M740 178h22"/><circle class="ball" cx="773" cy="178" r="11"/><path d="M740 338h22"/><circle class="ball" cx="773" cy="338" r="11"/><path d="M740 498h22"/><circle class="ball" cx="773" cy="498" r="11"/><path d="M900 228h-22"/><circle class="ball" cx="867" cy="228" r="11"/><path d="M900 468h-22"/><circle class="ball" cx="867" cy="468" r="11"/></g>
+<g id="required-interfaces" class="line"><path d="M330 205h20"/><path d="M361 194a12 12 0 0 0 0 22"/><path d="M330 365h20"/><path d="M361 354a12 12 0 0 0 0 22"/><path d="M330 525h20"/><path d="M361 514a12 12 0 0 0 0 22"/><path d="M740 205h20"/><path d="M771 194a12 12 0 0 0 0 22"/><path d="M740 365h20"/><path d="M771 354a12 12 0 0 0 0 22"/><path d="M740 525h20"/><path d="M771 514a12 12 0 0 0 0 22"/></g>
+<g id="dependencies" class="line" stroke-dasharray="6 5"><path d="M375 205H430V235H855V228"/><path d="M375 365H430V250H855"/><path d="M375 525H440V240H855"/><path d="M785 205H820V230H855"/><path d="M785 365H830V468H855"/><path d="M785 525H815V265H855"/><path d="M375 510H455V178H762"/></g>
+<text x="45" y="630" class="small">Required interfaces: profile → store/link hub; links → store; CMS → auth/store; auth → store; notification → SMTP; report → auth/store.</text>
+<text x="45" y="653" class="small">Editable vector export. Detailed source: component-diagram.puml. Students should review interface accuracy and redraw if architecture changes.</text>
+</svg>

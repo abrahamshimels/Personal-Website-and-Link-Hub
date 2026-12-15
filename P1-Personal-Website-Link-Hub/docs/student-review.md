@@ -1,0 +1,5 @@
+# Student review checklist
+
+Each owner should explain their component's purpose, provided and required interfaces, input validation, data ownership, failures, test, package, and one design tradeoff. Recreate a change in their own words/code and show its test result. As a group, verify the UML ball/socket export, OpenAPI/code match, role matrix, hidden-link route, SMTP capture, XLSX opening, Compose startup, selected-tool outputs, citations, cover details and 15-minute rehearsal. Chapter 5 notes and P1 allocation are unavailable at present; use the provisional reuse criteria transparently and confirm allocation before submission.
+
+The roster is filled in `docs/team-contributions.md`. Each named member should confirm the spelling and ID, choose a component, record a genuine code contribution and review, and explain their implementation in the live demo. The group must fill any still-unknown course section/instructor detail on the report cover before submitting. Do not replace pending contribution evidence with the proposed speaking order.

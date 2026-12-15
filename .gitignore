@@ -1,0 +1,11 @@
+node_modules/
+.env
+**/data/
+evidence/screenshots/*.tmp
+**/evidence/test-results/
+*.zip
+team-handoffs/
+**/.env.*
+!**/.env.example
+**/deliverables/archives/
+**/deliverables/report-page-*.png

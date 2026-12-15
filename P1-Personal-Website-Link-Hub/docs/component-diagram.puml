@@ -1,0 +1,37 @@
+@startuml
+skinparam componentStyle uml2
+left to right direction
+component "Public profile" as Public
+component "Link hub" as Links
+component "Admin / CMS" as Admin
+component "Authentication" as Auth
+component "Notification" as Notify
+component "Report management" as Report
+database "JSON store" as Store
+component "Mailpit SMTP" as Mail
+interface "Public HTML" as IPublic
+interface "Link redirect" as ILink
+interface "Admin forms" as IAdmin
+interface "Role authorization" as IAuth
+interface "Contact notification" as INotify
+interface "Filtered XLSX report" as IReport
+interface "Store read/write" as IData
+interface "SMTP" as ISmtp
+Public - IPublic
+Links - ILink
+Admin - IAdmin
+Auth - IAuth
+Notify - INotify
+Report - IReport
+Store - IData
+Mail - ISmtp
+Public ..> IData
+Public ..> ILink
+Links ..> IData
+Admin ..> IAuth
+Admin ..> IData
+Admin ..> INotify
+Report ..> IAuth
+Report ..> IData
+Notify ..> ISmtp
+@enduml
