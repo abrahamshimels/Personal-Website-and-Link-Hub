@@ -1,0 +1,4 @@
+const test=require('node:test');const assert=require('node:assert/strict');const ExcelJS=require('exceljs');
+const {linkSchema,publicLinks,filteredClicks,reportWorkbook}=require('../src/components');
+test('link hub validates schemes and orders only visible links',()=>{assert.equal(linkSchema.safeParse({label:'X',url:'javascript:alert(1)',position:1,visible:true}).success,false);const db={links:[{id:'b',position:3,visible:true},{id:'a',position:1,visible:false},{id:'c',position:2,visible:true}]};assert.deepEqual(publicLinks(db).map(x=>x.id),['c','b']);});
+test('report filters day/link and creates an openable empty workbook',async()=>{const db={clicks:[{day:'2026-12-13',linkId:'a'},{day:'2026-12-14',linkId:'b'}]};assert.equal(filteredClicks(db,{from:'2026-12-14',to:'',linkId:'b'}).length,1);const wb=new ExcelJS.Workbook();await wb.xlsx.load(await reportWorkbook([]));assert.equal(wb.worksheets[0].rowCount,1);});

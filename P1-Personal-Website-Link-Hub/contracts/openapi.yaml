@@ -1,0 +1,165 @@
+openapi: 3.1.0
+info:
+  title: P1 Personal Website and Link Hub
+  version: 0.1.0
+  description: Local HTML/form interface. Session cookie and CSRF token protect mutations.
+servers:
+  - url: http://localhost:3000
+components:
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: p1.sid
+  schemas:
+    Profile:
+      type: object
+      required: [title, name, bio, cv]
+      properties:
+        title: {type: string, minLength: 1, maxLength: 100}
+        name: {type: string, minLength: 1, maxLength: 80}
+        bio: {type: string, minLength: 1, maxLength: 1000}
+        cv: {type: string, minLength: 1, maxLength: 3000}
+        headline: {type: string, maxLength: 180}
+        location: {type: string, maxLength: 100}
+        availability: {type: string, maxLength: 100}
+        skills: {type: string, maxLength: 700}
+        experience: {type: string, maxLength: 1600}
+        education: {type: string, maxLength: 1000}
+    Project:
+      type: object
+      required: [name, description]
+      properties:
+        name: {type: string, minLength: 1, maxLength: 100}
+        description: {type: string, minLength: 1, maxLength: 1000}
+        category: {type: string, maxLength: 60}
+        year: {type: string, maxLength: 20}
+        stack: {type: string, maxLength: 180}
+        outcome: {type: string, maxLength: 300}
+        image: {type: string, enum: [campus-planner, open-study-kit, neighbourhood-notes, ecommerce-concept, none]}
+    Link:
+      type: object
+      required: [label, url, position]
+      properties:
+        label: {type: string, minLength: 1, maxLength: 80}
+        url: {type: string, format: uri, pattern: '^https?://'}
+        position: {type: integer, minimum: 0, maximum: 9999}
+        visible: {type: boolean}
+    Contact:
+      type: object
+      required: [name, email, message]
+      properties:
+        name: {type: string, minLength: 1, maxLength: 80}
+        email: {type: string, format: email, maxLength: 254}
+        message: {type: string, minLength: 1, maxLength: 2000}
+        website: {type: string, maxLength: 0}
+  responses:
+    BadInput: {description: Validation failed, content: {text/html: {schema: {type: string}}}}
+    Unauthorized: {description: Login required or invalid credentials, content: {text/html: {schema: {type: string}}}}
+    Forbidden: {description: Role or CSRF check failed, content: {text/html: {schema: {type: string}}}}
+paths:
+  /health:
+    get:
+      responses:
+        '200': {description: Healthy, content: {application/json: {schema: {type: object, properties: {status: {type: string}}}}}}
+  /assets/{file}:
+    get:
+      description: Serves only bundled decorative images from an allowlist.
+      parameters: [{name: file, in: path, required: true, schema: {type: string}}]
+      responses:
+        '200': {description: JPEG image, content: {image/jpeg: {schema: {type: string, format: binary}}}}
+        '404': {description: Unknown image}
+  /:
+    get:
+      responses:
+        '200': {description: Public profile and link hub, content: {text/html: {schema: {type: string}}}}
+  /go/{id}:
+    get:
+      parameters: [{name: id, in: path, required: true, schema: {type: string}}]
+      responses:
+        '302': {description: Visible link redirect and recorded click}
+        '404': {description: Hidden or unknown link}
+  /contact:
+    post:
+      description: Requires CSRF field `_csrf`. Rate limited to five submissions per minute per IP.
+      requestBody: {required: true, content: {application/x-www-form-urlencoded: {schema: {$ref: '#/components/schemas/Contact'}}}}
+      responses:
+        '200': {description: Configured notification transport accepted the message; external email delivery is not guaranteed}
+        '400': {$ref: '#/components/responses/BadInput'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '429': {description: Rate limit exceeded}
+        '503': {description: Configured notification transport unavailable or rejected submission}
+  /login:
+    get:
+      responses: {'200': {description: Login form}}
+    post:
+      requestBody: {required: true, content: {application/x-www-form-urlencoded: {schema: {type: object, required: [username, password], properties: {username: {type: string}, password: {type: string}, _csrf: {type: string}}}}}}
+      responses: {'302': {description: Login accepted}, '401': {$ref: '#/components/responses/Unauthorized'}, '403': {$ref: '#/components/responses/Forbidden'}}
+  /admin:
+    get:
+      security: [{sessionCookie: []}]
+      responses: {'200': {description: CMS form}, '302': {description: Anonymous browser redirected to sign-in}}
+  /admin/profile:
+    post:
+      security: [{sessionCookie: []}]
+      requestBody: {required: true, content: {application/x-www-form-urlencoded: {schema: {$ref: '#/components/schemas/Profile'}}}}
+      responses: {'302': {description: Updated}, '400': {$ref: '#/components/responses/BadInput'}, '401': {$ref: '#/components/responses/Unauthorized'}, '403': {$ref: '#/components/responses/Forbidden'}}
+  /logout:
+    post:
+      description: Requires session and CSRF token; destroys the session and redirects to the public page.
+      security: [{sessionCookie: []}]
+      responses: {'302': {description: Signed out}, '403': {$ref: '#/components/responses/Forbidden'}}
+  /admin/projects:
+    post:
+      description: Administrator or Editor; requires CSRF token.
+      security: [{sessionCookie: []}]
+      requestBody: {required: true, content: {application/x-www-form-urlencoded: {schema: {$ref: '#/components/schemas/Project'}}}}
+      responses: {'302': {description: Project added}, '400': {$ref: '#/components/responses/BadInput'}, '401': {$ref: '#/components/responses/Unauthorized'}, '403': {$ref: '#/components/responses/Forbidden'}}
+  /admin/projects/{id}:
+    post:
+      description: Administrator or Editor; requires CSRF token.
+      security: [{sessionCookie: []}]
+      parameters: [{name: id, in: path, required: true, schema: {type: string}}]
+      requestBody: {required: true, content: {application/x-www-form-urlencoded: {schema: {$ref: '#/components/schemas/Project'}}}}
+      responses: {'302': {description: Project updated}, '400': {$ref: '#/components/responses/BadInput'}, '401': {$ref: '#/components/responses/Unauthorized'}, '403': {$ref: '#/components/responses/Forbidden'}, '404': {description: Project unavailable}}
+  /admin/projects/{id}/delete:
+    post:
+      description: Administrator only; requires CSRF token.
+      security: [{sessionCookie: []}]
+      parameters: [{name: id, in: path, required: true, schema: {type: string}}]
+      responses: {'302': {description: Project deleted}, '401': {$ref: '#/components/responses/Unauthorized'}, '403': {$ref: '#/components/responses/Forbidden'}}
+  /admin/links:
+    get:
+      security: [{sessionCookie: []}]
+      responses: {'200': {description: Link management}, '302': {description: Anonymous browser redirected to sign-in}}
+    post:
+      security: [{sessionCookie: []}]
+      requestBody: {required: true, content: {application/x-www-form-urlencoded: {schema: {$ref: '#/components/schemas/Link'}}}}
+      responses: {'302': {description: Added}, '400': {$ref: '#/components/responses/BadInput'}, '403': {$ref: '#/components/responses/Forbidden'}}
+  /admin/links/{id}:
+    post:
+      description: Administrator or Editor; requires CSRF token.
+      security: [{sessionCookie: []}]
+      parameters: [{name: id, in: path, required: true, schema: {type: string}}]
+      requestBody: {required: true, content: {application/x-www-form-urlencoded: {schema: {$ref: '#/components/schemas/Link'}}}}
+      responses: {'302': {description: Link updated}, '400': {$ref: '#/components/responses/BadInput'}, '401': {$ref: '#/components/responses/Unauthorized'}, '403': {$ref: '#/components/responses/Forbidden'}, '404': {description: Link unavailable}}
+  /admin/links/{id}/delete:
+    post:
+      description: Administrator only; requires CSRF token.
+      security: [{sessionCookie: []}]
+      parameters: [{name: id, in: path, required: true, schema: {type: string}}]
+      responses: {'302': {description: Link deleted}, '401': {$ref: '#/components/responses/Unauthorized'}, '403': {$ref: '#/components/responses/Forbidden'}}
+  /admin/reports:
+    get:
+      security: [{sessionCookie: []}]
+      parameters:
+        - {name: from, in: query, schema: {type: string, format: date}}
+        - {name: to, in: query, schema: {type: string, format: date}}
+        - {name: linkId, in: query, schema: {type: string}}
+      responses: {'200': {description: Filtered HTML report}, '302': {description: Anonymous browser redirected to sign-in}}
+  /admin/reports.xlsx:
+    get:
+      security: [{sessionCookie: []}]
+      responses:
+        '200': {description: Actual XLSX workbook, content: {application/vnd.openxmlformats-officedocument.spreadsheetml.sheet: {schema: {type: string, format: binary}}}}
+        '401': {$ref: '#/components/responses/Unauthorized'}
