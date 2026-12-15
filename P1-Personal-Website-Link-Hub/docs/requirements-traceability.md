@@ -4,7 +4,7 @@ Statuses describe this local implementation as of 15 December 2026. PDF referenc
 
 | ID | PDF | Requirement summary | Applies | Location | Verification/evidence | Status |
 |---|---|---|---|---|---|---|
-| M01 | p2 §3 | Choose at least two listed tools and justify | Yes | `docs/tool-plan.md` | GitHub and Trello use still to be recorded | Pending team action |
+| M01 | p2 §3 | Choose at least two listed tools and justify | Yes | `docs/tool-plan.md` | GitHub baseline and CI verified; Trello use still to be recorded | Pending team action |
 | M02 | p3 §5 | At least five genuine components with interfaces | Yes | `docs/architecture.md`, `src/` | Six logical components identified | Implemented |
 | M03 | p3 §5 | UML component diagram with ball/socket | Yes | `docs/component-diagram.puml`, `.svg` | Editable source and vector export; team visual review pending | Implemented |
 | M04 | p3 §5 | Standard interface contracts | Yes | `contracts/openapi.yaml` | OpenAPI parser validation and code comparison | Verified locally |
@@ -27,7 +27,7 @@ Statuses describe this local implementation as of 15 December 2026. PDF referenc
 | A03 | p13 §10 | Public/synthetic/anonymised data | Yes | `src/store.js` | Fictional seed inspected | Implemented |
 | A04 | p4 §7, p12 §10 | P1 title allocation to this group | Yes | `docs/team-contributions.md` | Allocation confirmation is still needed | Pending team action |
 | M11 | p3 §5 | Explain reuse with Chapter 5 evaluation criteria | Yes | `docs/architecture.md` | User confirmed Chapter 5 notes unavailable; criteria clearly provisional | Implemented provisionally |
-| C01 | p2 §3 GitHub | Branches, PR review, meaningful commits, Actions | Selected | root `.github/workflows/ci.yml`, README | Remote publication, member commits and PR reviews pending | Pending team action |
+| C01 | p2 §3 GitHub | Branches, PR review, meaningful commits, Actions | Selected | root `.github/workflows/ci.yml`, README | Baseline published and CI passed; member branches and PR reviews pending | Pending team action |
 | C02 | p2 §3 Trello | To do/Doing/Review/Done genuine board | Selected | `docs/trello-board-plan.md` | Actual board pending account access | Pending team action |
 
 P1's day/country/device dashboard is suggested when data-analysis tools are selected. No data-analysis tool was selected. The local report includes day and approximate device; country is intentionally unavailable.

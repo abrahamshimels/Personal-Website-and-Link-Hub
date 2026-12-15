@@ -60,6 +60,6 @@ FORMSPREE_ENDPOINT=https://formspree.io/f/mqpbbbwb
 
 The endpoint is public configuration, not a password. A successful Formspree response means the service accepted the submission; check the actual Formspree dashboard and recipient inbox to confirm notification delivery. This mode sends the submitted name, email and message to Formspree. The clean-extraction default remains `CONTACT_DELIVERY=smtp`, which sends only to the local capture inbox and requires no external service. The live smoke script skips contact submission when Formspree is selected; automated tests use a mocked HTTP response and do not send a real message.
 
-## GitHub team workflow (pending)
+## GitHub team workflow
 
-Each student should choose a component, implement and explain meaningful changes on their own feature branch, open a pull request, obtain another member's review, and merge through the team's repository process. The root `.github/workflows/ci.yml` runs checks on push and pull request once teammates publish it. No remote CI result is claimed here.
+The shared baseline is published on `main`, and its build and test workflow passed. Each student should implement and explain meaningful changes on their own feature branch, open a pull request, obtain another member's review, and merge through the team's repository process. The root `.github/workflows/ci.yml` runs checks on pushes and pull requests.

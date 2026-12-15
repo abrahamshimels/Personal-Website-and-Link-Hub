@@ -91,7 +91,7 @@ module.exports = async function buildSlides(root, out) {
   text(s, '13 / 13', .85, 1.95, 4.5, 1.25, { fontSize: 57, bold: true, color: C.violet });
   text(s, 'automated tests passed', .92, 3.15, 4.5, .38, { fontSize: 20 });
   line(s, .9, 3.82, 11.5);
-  step(s, 1, 'Verified locally', 'OpenAPI, app startup and SMTP capture passed locally. Check GitHub CI after publication.', .9, 4.12, 5.35);
+  step(s, 1, 'Verified locally and remotely', 'OpenAPI, app startup and SMTP capture passed locally. Baseline GitHub CI passed.', .9, 4.12, 5.35);
   step(s, 2, 'Still to verify', 'Formspree recipient delivery, Docker and hardware mobile frame rate.', 6.85, 4.12, 5.35);
 
   s = deck.addSlide(); header(s, 'Team work makes this submission yours', 8, 'Before submission');
