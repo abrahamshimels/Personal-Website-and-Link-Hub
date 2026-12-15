@@ -127,7 +127,7 @@ paths:
       description: Administrator only; requires CSRF token.
       security: [{sessionCookie: []}]
       parameters: [{name: id, in: path, required: true, schema: {type: string}}]
-      responses: {'302': {description: Project deleted}, '401': {$ref: '#/components/responses/Unauthorized'}, '403': {$ref: '#/components/responses/Forbidden'}}
+      responses: {'302': {description: Project deleted}, '401': {$ref: '#/components/responses/Unauthorized'}, '403': {$ref: '#/components/responses/Forbidden'}, '404': {description: Project unavailable}}
   /admin/links:
     get:
       security: [{sessionCookie: []}]
